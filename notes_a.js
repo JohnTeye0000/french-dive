@@ -66,7 +66,7 @@ window.FR_PASSAGES = [
   n("F0048", "This cheese is from France. This cheese is French.", "'Fromage' is masculine, so use français (not française).", "Match the NOUN (fromage = masculine), not the country.");
   n("F0049", "Senegal: a man from there is Senegalese.", "The standard word is sénégalais (masculine).", NAT);
   n("F0050", "Côte d'Ivoire: a woman from there is Ivorian.", "Feminine of ivoirien is ivoirienne.", NAT);
-  n("F0051", "Burkina Faso: a man from there is Burkinabè.", "Burkinabè does not change for men or women.", "Some nationalities never change (burkinabè, suisse, belge).");
+  n("F0051", "Burkina Faso: a man from there is Burkinabé.", "Burkinabé does not change for men or women.", "Some nationalities never change (burkinabé, suisse, belge).");
   n("F0052", "Morocco: a woman from there is Moroccan.", "Add -e for a woman: marocaine.", NAT);
   n("F0053", "Chad: a man from there is Chadian.", "The standard masculine word is tchadien.", NAT);
   n("F0054", "Vietnam: a woman from there is Vietnamese.", "The feminine form is vietnamienne.", NAT);

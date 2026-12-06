@@ -79,7 +79,7 @@ window.FR_BASIC = {};
   g("profession", "job / profession"); g("femme de ménage", "cleaning lady");
   g("ghanéen, ghanéenne", "Ghanaian"); g("canadien, canadienne", "Canadian"); g("américain, américaine", "American"); g("allemand", "German"); g("anglais, anglaise", "English");
   g("japonaise", "Japanese (f.)"); g("togolaise", "Togolese (f.)"); g("espagnol, espagnole", "Spanish"); g("marocain, marocains, marocaine", "Moroccan");
-  g("français, française", "French"); g("sénégalais, sénégalaise", "Senegalese"); g("ivoirien, ivoirienne", "Ivorian"); g("burkinabè", "from Burkina Faso");
+  g("français, française", "French"); g("sénégalais, sénégalaise", "Senegalese"); g("ivoirien, ivoirienne", "Ivorian"); g("burkinabé", "from Burkina Faso"); g("burkinabè", "from Burkina Faso");
   g("tchadien", "Chadian"); g("vietnamienne, vietnamien", "Vietnamese"); g("tunisien", "Tunisian"); g("bissau-guinéen", "from Guinea-Bissau"); g("équato-guinéenne", "from Equatorial Guinea");
   g("nationalité", "nationality"); g("belges", "Belgians");
 
@@ -155,6 +155,46 @@ window.FR_BASIC = {};
   g("ceux", "those"); g("vrai", "true"); g("faux", "false / wrong"); g("accord", "agreement"); g("phrase", "sentence"); g("réponse", "answer"); g("situation", "situation");
 
   /* ---- phrases (matched before single words) ---- */
+  /* ---- exam topics (accents, colours, body, senses, jobs, nationalities, forms, time) ---- */
+  g("porte, portes", "door (also: he wears)"); g("bois", "wood (also: I drink)"); g("cuisinière", "female cook (also: stove)");
+  g("lettre", "letter"); g("manque, manquent", "to be missing"); g("accent, accents", "accent"); g("aigu", "acute (é)"); g("grave", "grave (è)"); g("circonflexe", "circumflex (ê)");
+  g("s'écrit, s'écrivent", "to be written"); g("écrit, écris", "to write"); g("choisissez", "choose"); g("correcte", "correct"); g("bonne, bon", "good / right");
+  g("fromage", "cheese"); g("marché", "market"); g("lycée", "high school"); g("mammifère, mammifères", "mammal"); g("ventre", "belly / stomach"); g("baleine", "whale"); g("oiseau", "bird"); g("légume", "vegetable");
+  g("fermé, fermée", "closed"); g("délicieux", "delicious"); g("chaise", "chair"); g("robe, robes", "dress"); g("achète", "to buy");
+  g("blanc, blanche, blancs, blanches", "white"); g("vert, verte, verts, vertes", "green"); g("rouge, rouges", "red"); g("gris, grise, grises", "grey"); g("noir, noire, noirs, noires", "black");
+  g("bleu, bleue, bleus, bleues", "blue"); g("jaune, jaunes", "yellow"); g("brun, brune", "brown (hair)"); g("marron", "brown / chestnut (never changes)"); g("orange", "orange (never changes)");
+  g("rose, roses", "pink"); g("violet, violette, violets, violettes", "purple"); g("beige", "beige"); g("châtain, châtains", "chestnut brown (hair)"); g("vif, vive", "bright / vivid"); g("foncé", "dark"); g("clair, claire", "light (colour)");
+  g("pâle", "pale"); g("émeraude", "emerald"); g("couleur, couleurs", "colour"); g("chaussettes", "socks"); g("chaussures", "shoes"); g("jupe", "skirt"); g("sac, sacs", "bag"); g("chemises", "shirts"); g("pomme", "apple"); g("fleur, fleurs", "flower"); g("voiture", "car"); g("yeux", "eyes");
+  g("met-on", "do we put"); g("après", "after"); g("avant", "before"); g("où", "where");
+  g("peau", "skin"); g("cerveau", "brain"); g("cœur", "heart"); g("muscles", "muscles"); g("reins", "kidneys"); g("nerfs", "nerves"); g("foie", "liver"); g("sang", "blood"); g("vertèbres", "vertebrae (spine bones)");
+  g("estomac, l'estomac", "stomach"); g("langue", "tongue / language"); g("poumons", "lungs"); g("genou", "knee"); g("coude", "elbow"); g("côte", "rib (also: coast)"); g("fesse, fesses", "buttock"); g("orteil, l'orteil", "toe");
+  g("poignet", "wrist"); g("cheville", "ankle"); g("pied", "foot (à pied = on foot)"); g("crâne", "skull"); g("mollet", "calf (of the leg)"); g("nuque", "nape of the neck"); g("dos", "back"); g("nez", "nose"); g("sourcils", "eyebrows");
+  g("mal", "pain / ache (avoir mal à = to hurt)"); g("genou", "knee"); g("comment", "how"); g("dit-on", "do we say");
+  g("vue, la vue", "sight"); g("ouïe, l'ouïe", "hearing"); g("odorat, l'odorat", "smell (sense)"); g("goût", "taste"); g("toucher", "touch / to touch"); g("sens", "sense"); g("organe", "organ"); g("sert", "to serve / be used for");
+  g("utilise-t-on", "do we use"); g("voir, vois, voit", "to see"); g("écouter, écoute, écoutes", "to listen"); g("entendre, entends, entend", "to hear"); g("sentir", "to smell / feel"); g("goûter, goûte", "to taste"); g("caresser", "to stroke");
+  g("regarder, regarde", "to look at / watch"); g("bruit", "noise"); g("nuit", "night"); g("attention", "attention / careful"); g("sourd, sourde", "deaf"); g("aveugle", "blind"); g("amer, amère", "bitter"); g("épicé, épicée", "spicy"); g("piment", "chilli pepper"); g("sucre", "sugar");
+  g("amie, amies", "friend (f.)"); g("camarades", "classmates"); g("tante", "aunt"); g("directeur", "director / boss"); g("ministre", "minister"); g("inconnu", "stranger"); g("proche", "close"); g("âgée", "old / aged"); g("meilleur", "best"); g("pote", "mate / pal");
+  g("mon, ma, mes", "my"); g("ton, ta, tes", "your (friend)"); g("son, sa, ses", "his / her"); g("notre, nos", "our"); g("votre, vos", "your (polite / plural)"); g("leur, leurs", "their");
+  g("tomber, tombe", "to fall"); g("mourir", "to die"); g("rire", "to laugh"); g("partir, partez", "to leave"); g("voyager", "to travel"); g("manger", "to eat"); g("infinitif", "infinitive"); g("futur", "future"); g("présent", "present");
+  g("passagers", "passengers"); g("étudiants", "students"); g("salle", "room / hall"); g("eau", "water");
+  g("professeur", "teacher / professor"); g("intelligent", "intelligent"); g("syllabes", "syllables"); g("dernier", "last"); g("celui", "the one"); g("selon", "according to"); g("métier", "job / trade"); g("même", "same");
+  g("infirmier, infirmière, infirmiers", "nurse"); g("serveur, serveuse", "waiter / waitress"); g("cuisinier", "cook / chef"); g("électricien, électricienne", "electrician"); g("boucher, bouchère", "butcher"); g("agriculteur, agricultrice", "farmer");
+  g("chauffeur, chauffeuse", "driver"); g("maçon, maçonne", "mason / builder"); g("pêcheur, pêcheuse", "fisherman / fisherwoman"); g("commerçant, commerçante", "shopkeeper"); g("caissier, caissière", "cashier"); g("policier, policière", "police officer");
+  g("boulanger, boulangère", "baker"); g("mécanicien, mécanicienne", "mechanic"); g("menuisier, menuisière", "carpenter"); g("avocat, avocate", "lawyer"); g("coiffeur, coiffeuse", "hairdresser / barber"); g("étudiant, étudiante", "student");
+  g("tailleur", "tailor (also: a woman's suit)"); g("couturière", "seamstress / dressmaker"); g("médecin", "doctor"); g("ingénieur", "engineer"); g("journaliste", "journalist"); g("plombier", "plumber");
+  g("construit", "to build"); g("murs", "walls"); g("attrape", "to catch"); g("poisson", "fish"); g("cultive", "to grow / farm"); g("terre", "earth / land"); g("vend", "to sell"); g("boutique", "shop"); g("caisse", "till / cash desk"); g("argent", "money / silver");
+  g("défend", "to defend"); g("tribunal", "court"); g("arrête", "to arrest / stop"); g("voleurs", "thieves"); g("travaille", "to work"); g("gens", "people"); g("femme", "woman / wife"); g("homme", "man");
+  g("nigérian, nigériane", "Nigerian"); g("nigérien, nigérienne", "from Niger"); g("chinois, chinoise", "Chinese"); g("italien, italienne", "Italian"); g("camerounais, camerounaise", "Cameroonian"); g("anglais, anglaise", "English");
+  g("japonais, japonaise", "Japanese"); g("espagnol, espagnole", "Spanish"); g("sénégalais, sénégalaise", "Senegalese"); g("gambien, gambienne", "Gambian"); g("ghanéen, ghanéenne", "Ghanaian"); g("ivoirien, ivoirienne", "Ivorian");
+  g("Chine", "China"); g("Cameroun", "Cameroon"); g("Gambie", "The Gambia"); g("Londres", "London"); g("Nigeria", "Nigeria"); g("Japon", "Japan"); g("Espagne", "Spain"); g("Italie", "Italy"); g("Sénégal", "Senegal"); g("là-bas", "over there");
+  g("highlife", "highlife (Ghanaian music)"); g("cuisine", "kitchen / cooking"); g("génie", "engineering"); g("civil", "civil"); g("ans", "years (age)"); g("adresse", "address"); g("mail", "email"); g("nom", "last name / name"); g("prénom", "first name");
+  g("nationalité", "nationality"); g("profession", "job / profession"); g("numéro", "number"); g("téléphone", "phone"); g("zéro", "0"); g("m'appelle", "to call (s'appeler = to be called)"); g("quelle, quel, quelles, quels", "which / what"); g("phrase", "sentence");
+  g("formulaire", "form (to fill in)"); g("filière", "course of study"); g("loisirs", "free time / hobbies"); g("libre", "free"); g("temps", "time / weather"); g("case", "box (on a form)"); g("cours", "class / course"); g("âge", "age");
+  g("demain", "tomorrow"); g("soir", "evening"); g("revoir", "see again (au revoir = goodbye)"); g("l'année", "year"); g("prochaine, prochain", "next"); g("quelques", "a few"); g("minutes", "minutes"); g("dis, dit", "to say"); g("vois", "to see");
+  g("midi", "noon"); g("minuit", "midnight"); g("heure, heures", "hour / o'clock"); g("quart", "quarter"); g("demi, demie", "half"); g("onze", "11"); g("douze", "12"); g("moins", "minus / to (before the hour)");
+  g("quatre-vingt-quatre", "84"); g("quatre-vingts", "80"); g("soixante-huit", "68"); g("soixante-dix", "70"); g("quarante-deux", "42"); g("dix-sept", "17"); g("dix-huit", "18"); g("dix-neuf", "19"); g("vingt-neuf", "29");
+  g("lit-on", "do we read"); g("veut", "to want / mean (veut dire = means)"); g("dire", "to say");
+
   window.FR_PHRASES = {
     "petit déjeuner": "breakfast", "salle de bains": "bathroom", "salle à manger": "dining room", "pommes de terre": "potatoes", "femme de ménage": "cleaning lady",
     "bureau de change": "currency exchange office", "à côté de": "next to", "en face de": "opposite", "tout droit": "straight ahead", "s'il vous plaît": "please (polite)", "s'il te plaît": "please (friend)",

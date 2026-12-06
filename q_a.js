@@ -64,7 +64,7 @@ window.FR_ROWS = window.FR_ROWS || [];
   na(2, "Ce fromage est de France. Ce fromage est ____.", "français", ["française", "françoise", "french"], "Fromage est masculin : français.");
   na(2, "Le Sénégal : un homme de là-bas est ____.", "sénégalais", ["sénégalien", "sénégalien", "sénégalaise"], "Sénégalais / sénégalaise.", "GESA21");
   na(2, "La Côte d'Ivoire : une femme de là-bas est ____.", "ivoirienne", ["ivoirien", "ivoirais", "ivoirane"], "Ivoirien / ivoirienne.");
-  na(2, "Le Burkina Faso : un homme de là-bas est ____.", "burkinabè", ["burkinien", "burkinais", "burkinan"], "Burkinabè est invariable.");
+  na(2, "Le Burkina Faso : un homme de là-bas est ____.", "burkinabé", ["burkinien", "burkinais", "burkinan"], "Burkinabé est invariable (même mot pour un homme et une femme).");
   na(2, "Le Maroc : une femme de là-bas est ____.", "marocaine", ["marocain", "marocane", "marocan"], "Marocain / marocaine.");
   na(2, "Le Tchad : un homme de là-bas est ____.", "tchadien", ["tchadais", "tchadan", "tchadois"], "Tchadien / tchadienne.");
   na(2, "Le Vietnam : une femme de là-bas est ____.", "vietnamienne", ["vietnamien", "vietnamaise", "vietnamane"], "Vietnamien / vietnamienne.");
