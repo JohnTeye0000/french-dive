@@ -1,4 +1,4 @@
-/* FR - the endless dive: game flow, question picking, scoring, pages. */
+/* FRENCH - the endless dive: game flow, question picking, scoring, pages. */
 (function () {
   "use strict";
   const $ = id => document.getElementById(id);
@@ -275,7 +275,7 @@
     if (p >= 1) { const fin = D; killSink(); fin.done(fin); }
   }
   function nextRound(first) {
-    const run = S.run; if (!run) return;
+    const run = S.run; if (!run) return; hideLesson();
     if (run.mode === "exam" && run.rounds.length >= EXAM_N) return finish();
     const q = pickQuestion(); if (!q) { toast("pool exhausted"); return finish(); }
     S.q = q; run.recent.push(q.id); if (run.recent.length > 60) run.recent.shift();
@@ -429,6 +429,28 @@
       }, 1000);
     }
   }
+  /* ---------- the lesson sheet: translation, why, trick and new words after every question ---------- */
+  let lessonTm = 0;
+  function hideLesson() { clearTimeout(lessonTm); const l = $("lesson"); l.classList.remove("show", "up"); $("landed").classList.remove("tight"); }
+  function toggleLesson(open) {
+    const l = $("lesson"), b = $("btnLesson"); l.classList.toggle("show", open);
+    if (open) { void l.offsetWidth; l.classList.add("up"); } else l.classList.remove("up");
+    if (b) b.style.display = open ? "none" : "";
+    if (open) $("lessonBody").scrollTop = 0;
+  }
+  function showLesson(q, picked, ok) {
+    hideLesson();
+    const body = $("lessonBody"); body.innerHTML = ""; body.appendChild(Lesson.build(q, picked, ok));
+    body.appendChild(h("div", "lprov", "answers and notes written for this practice · check them against your own notes" + (Store.settings().showSource && q.s ? " · " + q.s : "")));
+    lessonTm = setTimeout(() => {
+      if (S.phase !== "landed") return;
+      const l = $("lesson"), r = $("landIn").getBoundingClientRect(), bottom = 84, minH = 190;
+      const top = Math.min(r.bottom + 6, innerHeight - bottom - minH);
+      l.style.top = Math.max(top, 56) + "px"; l.style.bottom = bottom + "px";
+      $("landed").classList.toggle("tight", top < r.bottom);
+      toggleLesson(true);
+    }, 1100);
+  }
   function land(rec, tier, from) {
     const run = S.run, q = S.q, landD = tier.id === "miss" ? from + 40 : from + tier.pts * 10;
     killSink(); K.mode = "landed";
@@ -453,17 +475,10 @@
       li.appendChild(Object.assign(h("div", "pts"), { innerHTML: "<b>+" + tier.pts + " PTS</b>" }));
       li.appendChild(h("div", "sub", tier.blurb));
     }
-    const ex = h("div", "explain");
-    const a = h("div"); a.appendChild(h("span", "k", "ANSWER  ")); a.appendChild(document.createTextNode(correctText.replace(/\n/g, " ⏎ "))); ex.appendChild(a);
-    if (q.e) ex.appendChild(h("span", "why", q.e));
-    const prov = { p: "answer written for this practice, check your notes", d: "answer written for this practice, check your notes" }[q.p];
-    const meta = h("span", "why"); meta.style.fontSize = "15px"; meta.style.color = "#7d93b8";
-    meta.textContent = prov + (q.y === "o" ? " · options generated" : "") + (Store.settings().showSource && q.s ? " · " + q.s : "");
-    ex.appendChild(meta);
-    if (q.n) { const n = h("div", "note", q.n); ex.appendChild(n); }
-    li.appendChild(ex);
+    showLesson(q, tier.id === "miss" && !rec.timeout ? q.o[S.order[S.sel]] : null, tier.id !== "miss");
     const last = run.mode === "exam" && run.rounds.length >= EXAM_N;
     const nw = $("nextWrap"); nw.innerHTML = "";
+    const lb = h("button", "btn-lesson", "LESSON ▲"); lb.id = "btnLesson"; lb.style.display = "none"; lb.addEventListener("click", () => { Sfx.click(); toggleLesson(true); }); nw.appendChild(lb);
     const nb = h("button", "btn-next", last ? "SURFACE ▲" : "DESCEND ▼"); nb.id = "btnNext"; nb.addEventListener("click", () => { Sfx.click(); last ? finish() : nextRound(); }); nw.appendChild(nb);
     nw.style.animation = "none"; void nw.offsetWidth; nw.style.animation = "";
     setTimeout(() => nb.focus({ preventScroll: true }), 50);
@@ -474,7 +489,7 @@
   function band(avg) { return avg < 21.4 ? TIERS[0] : avg < 35.7 ? TIERS[2] : avg < 50 ? TIERS[3] : avg < 64.1 ? TIERS[4] : TIERS[5]; }
   function finish() {
     const run = S.run; if (!run) return;
-    stopTimer(); Sfx.stopDrone();
+    stopTimer(); Sfx.stopDrone(); hideLesson();
     if (run.rounds.length) Store.pushSession({ ts: Date.now(), mode: run.mode, topic: run.topic, depth: run.depth, score: run.score, n: run.rounds.length, correct: run.correct, bestStreak: run.bestStreak });
     Scene.clearTierLines();
     clearLater(); killSink(); Scene.FX.clear(); $("dim").classList.remove("on"); screen("done"); $("krillWrap").style.opacity = 0;
@@ -527,6 +542,7 @@
   /* ---------- pages ---------- */
   function closePanels() { $("menu").classList.remove("on"); S.paused = false; ["pageTopics", "pageLog", "done"].forEach(i => $(i).classList.remove("on")); $("backBtn").hidden = true; }
   function goHome() {
+    hideLesson();
     closePanels(); stopTimer(); Sfx.stopDrone(); Scene.clearTierLines(); S.run = null;
     clearLater(); killSink(); Scene.FX.clear(); $("dim").classList.remove("on"); $("landed").style.transform = ""; S.landD = null; S.dep = 0;
     screen("home"); const wrap = $("krillWrap"); wrap.style.opacity = 0; wrap.classList.remove("gold", "gilding"); K.gold = false; K.orbit = K.perch = null;
@@ -595,7 +611,7 @@
   function openMenu() {
     Sfx.unlock(); Sfx.click();
     panel(p => {
-      p.appendChild(h("h2", "", "FR")); p.appendChild(h("div", "sub2", S.run ? "diving · " + MODES[S.run.mode].label : "pick how to dive"));
+      p.appendChild(h("h2", "", "FRENCH")); p.appendChild(h("div", "sub2", S.run ? "diving · " + MODES[S.run.mode].label : "pick how to dive"));
       const grid = h("div", "tiles");
       const add = (label, sub, fn, cur) => { const b = h("button", "tile px sm" + (cur ? " cur" : "")); b.appendChild(document.createTextNode(label)); if (sub) b.appendChild(h("small", "", sub)); b.addEventListener("click", () => { Sfx.click(); fn(); }); grid.appendChild(b); };
       add("ENDLESS DIVE", "every question", () => startDive("endless"), S.mode === "endless");
@@ -668,7 +684,7 @@
       if (S.landD != null && S.phase === "landed") $("landed").style.transform = "translateY(" + (Scene.yOf(S.landD) - (innerHeight / 2 - 60)).toFixed(1) + "px)";
     };
     iconBtn($("menuBtn"), "menu"); iconBtn($("btnSettings"), "gear"); iconBtn($("btnWardrobe"), "shirt"); iconBtn($("backBtn"), "back");
-    buildKrill(); applySettings();
+    buildKrill(); applySettings(); $("lessonHide").addEventListener("click", () => { Sfx.click(); toggleLesson(false); });
     $("btnBegin").addEventListener("click", () => startDive(S.mode, S.topic));
     $("openLog").addEventListener("click", () => { Sfx.unlock(); pageLog(); });
     $("openTopics").addEventListener("click", () => { Sfx.unlock(); pageTopics(); });
