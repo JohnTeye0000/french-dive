@@ -359,3 +359,8 @@ img, canvas { image-rendering: pixelated; }
 .btn-lesson:hover { color: var(--foam); box-shadow: 0 0 0 3px #050a14, 0 0 0 5px var(--cyan); }
 #landed.tight .sub, #landed.tight .pts { display: none; }
 @media (min-width: 700px) { .lv { font-size: 24px; } .lv.big { font-size: 30px; } .lk { font-size: 16px; } .wd b { font-size: 23px; } .wd span { font-size: 18px; } }
+
+/* the stage ignores the mouse so the sea stays clickable; the lesson sheet must take wheel, touch and button input */
+#stage #lesson, #stage #lesson * { pointer-events: auto; }
+.lesson-body { touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+.lesson-hd b::after { content: "  ·  scroll for more ▼"; font-size: 14px; letter-spacing: .1em; color: var(--drift); text-shadow: none; }
