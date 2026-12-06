@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Sprite sheet (dev)</title>
+<body style="background:#0b1526;margin:0;padding:12px;font:14px monospace;color:#e8f1ff">
+<div id="o"></div>
+<script src="sprites.js"></script>
+<script>
+const o = document.getElementById("o");
+function add(label, cv, z) {
+  const d = document.createElement("div"); d.style.cssText = "display:inline-block;margin:8px;vertical-align:top;text-align:center";
+  cv.style.cssText = "image-rendering:pixelated;display:block;margin:0 auto 4px;background:#16385a;width:" + (cv.width * (z || 1)) + "px";
+  d.appendChild(cv); d.appendChild(document.createTextNode(label)); o.appendChild(d);
+}
+Sprites.krillFrames("pink", 1).forEach((c, i) => add("krill " + i, c, 8));
+Sprites.krillFrames("gold", 1).forEach((c, i) => add("gold " + i, c, 4));
+["fish", "jelly", "angler", "squid", "whale"].forEach(n => add(n, Sprites.creature(n, "#4de3ff", "#0b3a50", 1), 8));
+Sprites.boatFrames(1).forEach((c, i) => add("boat " + i, c, 6));
+add("cloud", Sprites.cloud(7, 80, 1), 3); add("cloud2", Sprites.cloud(11, 56, 1), 3);
+add("sun", Sprites.sun(18, 1), 3);
+add("kelp", Sprites.kelp(3, 90, 1), 3); add("kelp2", Sprites.kelp(9, 60, 1), 3);
+["menu", "sound", "mute", "gear", "shirt", "back"].forEach(n => add(n, Sprites.icon(n, "#e8f1ff", 1), 8));
+</script>
