@@ -107,6 +107,7 @@
   function pickQuestion() {
     const run = S.run;
     if (run.mode === "exam") { return run.examList[run.rounds.length] || null; }
+    if (run.mode === "topic" && run.topic === "examsim") { if (!run.pool) run.pool = poolFor(run); return run.pool[run.rounds.length] || null; } /* the worksheet is played in order */
     if (!run.pool) run.pool = poolFor(run);
     let cand = run.pool.filter(q => !run.recent.includes(q.id));
     if (!cand.length) { run.recent = run.recent.slice(-Math.floor(run.pool.length / 2)); cand = run.pool.filter(q => !run.recent.includes(q.id)); }

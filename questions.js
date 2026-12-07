@@ -2,7 +2,7 @@
    Row = [topic, difficulty 1-5, stem, correct, [wrong...], explanation, source]. Options are shuffled at play time (x:1). */
 window.FR_TOPICS = [
   /* ordered most important to least important for the French I exam */
-  ["spell", "Spelling & accents"], ["nounse", "Nouns ending in -e"], ["colours", "Colours"], ["body", "Body parts"],
+  ["examsim", "Examination simulation"], ["spell", "Spelling & accents"], ["nounse", "Nouns ending in -e"], ["colours", "Colours"], ["body", "Body parts"],
   ["senses", "The five senses"], ["family", "Family & possessives"], ["tuvous", "Tu / vous & il y a"], ["jobs", "Professions"],
   ["nation", "Countries & nationalities"], ["ident", "Myself: greetings & identity"], ["form", "Forms & farewells"], ["numbers", "Numbers & time"],
   ["descr", "Describing people"], ["months", "Months & dates"], ["present", "Present tense"], ["aller", "Aller & futur proche"],
