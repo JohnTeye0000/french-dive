@@ -364,3 +364,42 @@ img, canvas { image-rendering: pixelated; }
 #stage #lesson, #stage #lesson * { pointer-events: auto; }
 .lesson-body { touch-action: pan-y; -webkit-overflow-scrolling: touch; }
 .lesson-hd b::after { content: "  ·  scroll for more ▼"; font-size: 14px; letter-spacing: .1em; color: var(--drift); text-shadow: none; }
+
+/* ---------- study pages, richer lesson sheet, review ---------- */
+.lbanner { font-size: 19px; letter-spacing: .12em; padding: 6px 10px 3px; margin: 0 0 10px; }
+.lbanner.good { background: #12372a; color: #7dffb5; box-shadow: 0 0 0 2px #050a14, 0 0 0 3px #2fbf7a; }
+.lbanner.bad { background: #3a1626; color: #ff9ec0; box-shadow: 0 0 0 2px #050a14, 0 0 0 3px #ff5d8f; }
+.lv.sm { font-size: 18px; margin-top: 4px; color: #ffd2e0; }
+.lv.list .li { margin: 0 0 4px; padding-left: 4px; }
+.ls-steps .lk, .ls-rules .lk, .ls-opts .lk { color: var(--cyan); }
+.btn-study { display: block; width: 100%; margin: 8px 0 4px; padding: 10px 12px 7px; font: inherit; font-size: 20px; letter-spacing: .1em; background: var(--cyan); color: #050a14; border: 0; cursor: pointer; box-shadow: 0 0 0 2px #050a14, 0 3px 0 2px #16758a; }
+.partall { background: var(--panel2); padding: 12px 14px; margin: 0 0 6px; box-shadow: 0 0 0 2px #050a14, 0 0 0 4px var(--pink); }
+.partall .pn { font-size: 24px; letter-spacing: .06em; } .partall .pm { color: var(--drift); font-size: 16px; letter-spacing: .1em; margin: 2px 0 8px; }
+.secmeta { color: var(--drift); font-size: 15px; letter-spacing: .08em; margin: -2px 0 8px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.partrow { display: flex; gap: 8px; align-items: center; background: var(--panel2); padding: 8px 10px; margin: 0 0 8px; box-shadow: 0 0 0 2px #050a14, 0 0 0 3px var(--ring); }
+.partrow .pt { flex: 1; min-width: 0; } .partrow b { font-weight: 400; font-size: 21px; display: block; } .partrow small { color: var(--drift); font-size: 15px; letter-spacing: .06em; }
+.pbar2 { height: 4px; background: #12233d; margin-top: 4px; } .pbar2 i { display: block; height: 100%; background: var(--cyan); }
+.mini { font: inherit; font-size: 17px; letter-spacing: .1em; padding: 6px 10px 3px; background: #101d33; color: var(--cyan); border: 0; cursor: pointer; box-shadow: 0 0 0 2px #050a14, 0 0 0 3px var(--cyan); }
+.mini.go { background: var(--cyan); color: #050a14; }
+.mini:hover { filter: brightness(1.2); }
+.studylink { display: inline-block; margin-top: 6px; font-size: 14px; letter-spacing: .14em; color: var(--tooclever); border-bottom: 1px dashed currentColor; cursor: pointer; }
+.sb { background: #0b1526; padding: 10px 14px 8px; margin: 12px 0; box-shadow: 0 0 0 2px #050a14, 0 0 0 3px var(--ring); }
+.sb-h { font-size: 14px; letter-spacing: .24em; color: var(--cyan); margin-bottom: 6px; }
+.sb.rules .sb-h { color: var(--krillion); } .sb.traps .sb-h { color: var(--pink); } .sb.recallb .sb-h { color: var(--tooclever); }
+.sp, .sl .li { font-size: 21px; line-height: 1.2; color: var(--foam); margin: 0 0 6px; }
+.lt { margin: 12px 0; overflow-x: auto; }
+.lt-h { font-size: 14px; letter-spacing: .24em; color: var(--cyan); margin-bottom: 4px; }
+.lt-t { border-collapse: collapse; width: 100%; font-size: 19px; }
+.lt-t th { text-align: left; color: var(--drift); font-weight: 400; letter-spacing: .1em; font-size: 15px; padding: 3px 8px; border-bottom: 2px solid var(--hair); }
+.lt-t td { padding: 4px 8px 2px; border-bottom: 1px solid #1a2a47; color: var(--foam); vertical-align: top; }
+.lt-t td.k { color: var(--krillion); white-space: nowrap; }
+.recall .rc { border-top: 1px dashed var(--hair); padding: 8px 0; }
+.rq { font-size: 21px; color: var(--foam); line-height: 1.2; }
+.ra { font-size: 21px; color: var(--krillion); margin-top: 6px; line-height: 1.2; }
+.rb { font: inherit; font-size: 15px; letter-spacing: .12em; margin-top: 6px; padding: 4px 8px 2px; background: transparent; color: var(--cyan); border: 1px dashed var(--cyan); cursor: pointer; }
+.ritem { background: #0b1526; padding: 8px 12px 6px; margin: 0 0 10px; box-shadow: 0 0 0 2px #050a14, 0 0 0 3px #3a1f33; }
+.ritem .rs { font-size: 21px; color: var(--foam); line-height: 1.2; }
+.ritem .rp { color: #ff9ec0; font-size: 19px; margin-top: 4px; } .ritem .rans { color: #7dffb5; font-size: 19px; margin-top: 2px; }
+.ritem .rw { color: #cfe0ffcc; font-size: 18px; margin-top: 4px; line-height: 1.2; } .ritem .rt { color: #ffd9a8; font-size: 18px; margin-top: 4px; line-height: 1.2; }
+.review .sp { margin: 0 0 10px; }
+#pageStudy { background: #050a14; }

@@ -88,6 +88,8 @@
   /* ---------- picking questions ---------- */
   function poolFor(run) {
     const st = id => Store.stat(id);
+    if (run.mode === "topic" && run.opts && run.opts.ids) return run.opts.ids.map(id => BYID[id]).filter(Boolean);
+    if (run.mode === "topic" && run.opts && run.opts.parts) return Q.filter(q => q.t === "examsim" && run.opts.parts.includes(Lesson.partOf(q)));
     if (run.mode === "topic") return Q.filter(q => q.t === run.topic);
     if (run.mode === "fresh") return Q.filter(q => !st(q.id));
     if (run.mode === "weak") {
@@ -104,10 +106,19 @@
     Q.forEach(q => { if (q.t !== t) return; total++; const s = Store.stat(q.id); if (s) { seen++; a += s.a; c += s.c; } });
     return { total, seen, attempts: a, acc: a ? c / a : 0 };
   }
+  const isOrdered = run => run.mode === "topic" && (run.topic === "examsim" || !!(run.opts && (run.opts.ids || run.opts.parts)));
   function pickQuestion() {
     const run = S.run;
     if (run.mode === "exam") { return run.examList[run.rounds.length] || null; }
-    if (run.mode === "topic" && run.topic === "examsim") { if (!run.pool) run.pool = poolFor(run); return run.pool[run.rounds.length] || null; } /* the worksheet is played in order */
+    run.fromRetry = false;
+    const dueI = run.retry.findIndex(r => r.due <= run.rounds.length);
+    if (dueI >= 0) { run.fromRetry = true; return BYID[run.retry.splice(dueI, 1)[0].id]; }
+    if (isOrdered(run)) { /* worksheet parts and mistake drills are played in order */
+      if (!run.pool) run.pool = poolFor(run);
+      if (run.ptr < run.pool.length) return run.pool[run.ptr++];
+      if (run.retry.length) { run.fromRetry = true; return BYID[run.retry.shift().id]; }
+      return null;
+    }
     if (!run.pool) run.pool = poolFor(run);
     let cand = run.pool.filter(q => !run.recent.includes(q.id));
     if (!cand.length) { run.recent = run.recent.slice(-Math.floor(run.pool.length / 2)); cand = run.pool.filter(q => !run.recent.includes(q.id)); }
@@ -142,10 +153,10 @@
   }
 
   /* ---------- dive lifecycle ---------- */
-  function startDive(mode, topic) {
+  function startDive(mode, topic, opts) {
     Sfx.unlock(); Sfx.click();
     S.mode = mode; S.topic = topic || null;
-    const run = { mode, topic: topic || null, depth: 0, score: 0, rounds: [], recent: [], correct: 0, streak: 0, bestStreak: 0, t0: Date.now() };
+    const run = { mode, topic: topic || null, opts: opts || {}, ptr: 0, retry: [], tries: {}, depth: 0, score: 0, rounds: [], recent: [], correct: 0, streak: 0, bestStreak: 0, t0: Date.now() };
     if (mode === "exam") run.examList = buildExam();
     S.run = run;
     const pool = mode === "exam" ? run.examList : poolFor(run);
@@ -278,7 +289,7 @@
   function nextRound(first) {
     const run = S.run; if (!run) return; hideLesson();
     if (run.mode === "exam" && run.rounds.length >= EXAM_N) return finish();
-    const q = pickQuestion(); if (!q) { toast("pool exhausted"); return finish(); }
+    const q = pickQuestion(); if (!q) { if (!isOrdered(run)) toast("pool exhausted"); return finish(); }
     S.q = q; run.recent.push(q.id); if (run.recent.length > 60) run.recent.shift();
     // options (shuffled when the wording never refers to other options)
     const idx = q.o.map((_, i) => i); if (q.x) shuffle(idx, Sprites.rng(rngSeed()));
@@ -303,7 +314,7 @@
 
   function renderCard(q) {
     const box = $("cardIn"); box.innerHTML = "";
-    const r = h("div", "round"); r.appendChild(h("span", "", "PROMPT " + (S.run.rounds.length + 1)));
+    const r = h("div", "round"); r.appendChild(h("span", "", "PROMPT " + (S.run.rounds.length + 1) + (S.run.fromRetry ? " · RETRY" : "") + (isOrdered(S.run) && S.run.pool ? " · " + Math.min(S.run.ptr, S.run.pool.length) + "/" + S.run.pool.length : "")));
     const lvl = h("em", "", (TOPIC_NAME[q.t] || q.t).toUpperCase() + " · LVL " + q.d); r.appendChild(lvl); box.appendChild(r);
     const st = h("div", "stem");
     q.b.forEach(p => { if (p[0] === "c") st.appendChild(h("pre", "code", p[1])); else st.appendChild(h("p", "", p[1])); });
@@ -383,7 +394,9 @@
     if (ok) { const raw = TIER_BASE[q.d] * (0.5 + 0.5 * frac); tier = tierOf(raw); pts = tier.pts; }
     Store.record(q.id, ok, spent);
     const rec = { id: q.id, t: q.t, d: q.d, miss: !ok, tier: tier.id, pts, ms: Math.round(spent), timeout: !!timedOut };
+    rec.pick = timedOut ? null : q.o[chosenOrig]; rec.retry = !!run.fromRetry;
     run.rounds.push(rec); run.n = run.rounds.length;
+    if (!ok && run.mode !== "exam") { const k = run.tries[q.id] || 0; if (k < 2) { run.tries[q.id] = k + 1; run.retry.push({ id: q.id, due: run.rounds.length + 3 }); } }
     if (ok) { run.correct++; run.streak++; run.bestStreak = Math.max(run.bestStreak, run.streak); } else run.streak = 0;
     const from = run.depth; run.depth += pts * 10; run.score += pts;
     document.querySelectorAll(".opt").forEach(o => {
@@ -441,7 +454,7 @@
   }
   function showLesson(q, picked, ok) {
     hideLesson();
-    const body = $("lessonBody"); body.innerHTML = ""; body.appendChild(Lesson.build(q, picked, ok));
+    const body = $("lessonBody"); body.innerHTML = ""; body.appendChild(Lesson.build(q, picked, ok, { open: (pt, tp) => (pt ? Study.pageLesson(pt) : Study.pageTopic(tp)) }));
     body.appendChild(h("div", "lprov", "answers and notes written for this practice · check them against your own notes" + (Store.settings().showSource && q.s ? " · " + q.s : "")));
     lessonTm = setTimeout(() => {
       if (S.phase !== "landed") return;
@@ -477,7 +490,7 @@
       li.appendChild(h("div", "sub", tier.blurb));
     }
     showLesson(q, tier.id === "miss" && !rec.timeout ? q.o[S.order[S.sel]] : null, tier.id !== "miss");
-    const last = run.mode === "exam" && run.rounds.length >= EXAM_N;
+    const last = (run.mode === "exam" && run.rounds.length >= EXAM_N) || (isOrdered(run) && run.pool && run.ptr >= run.pool.length && !run.retry.length);
     const nw = $("nextWrap"); nw.innerHTML = "";
     const lb = h("button", "btn-lesson", "LESSON ▲"); lb.id = "btnLesson"; lb.style.display = "none"; lb.addEventListener("click", () => { Sfx.click(); toggleLesson(true); }); nw.appendChild(lb);
     const nb = h("button", "btn-next", last ? "SURFACE ▲" : "DESCEND ▼"); nb.id = "btnNext"; nb.addEventListener("click", () => { Sfx.click(); last ? finish() : nextRound(); }); nw.appendChild(nb);
@@ -505,6 +518,7 @@
       const c = h("div", "stat"); c.appendChild(h("div", "l", s[0])); c.appendChild(h("div", "v" + (s[2] ? " " + s[2] : ""), String(s[1]))); stats.appendChild(c);
     });
     d.appendChild(stats);
+    d.appendChild(Study.reviewBlock(run.rounds, ids => { $("done").classList.remove("on"); startDive("topic", null, { ids }); }, pt => Study.pageLesson(pt)));
     d.appendChild(h("div", "h2", "THE DIVE LOG"));
     const cv = h("canvas", "chart"); cv.width = 720; cv.height = 280; d.appendChild(cv); drawLog(cv, run);
     d.appendChild(h("div", "h2", "THE BEARING"));
@@ -541,7 +555,7 @@
   }
 
   /* ---------- pages ---------- */
-  function closePanels() { $("menu").classList.remove("on"); S.paused = false; ["pageTopics", "pageLog", "done"].forEach(i => $(i).classList.remove("on")); $("backBtn").hidden = true; }
+  function closePanels() { $("menu").classList.remove("on"); S.paused = false; ["pageTopics", "pageLog", "pageStudy", "done"].forEach(i => $(i).classList.remove("on")); $("backBtn").hidden = true; }
   function goHome() {
     hideLesson();
     closePanels(); stopTimer(); Sfx.stopDrone(); Scene.clearTierLines(); S.run = null;
@@ -566,8 +580,9 @@
         const art = h("div", "art"); art.appendChild(Sprites.creature(["fish", "jelly", "squid", "angler", "whale"][TOPICS.indexOf(t) % 5], TOPIC_COLOR[t[0]], "#0b1526", 3)); b.appendChild(art);
         b.appendChild(h("div", "nm", t[1])); b.appendChild(h("div", "ct", m.total + " QUESTIONS · " + m.seen + " SEEN" + (m.attempts ? " · " + Math.round(100 * m.acc) + "%" : "")));
         const bar = h("div", "bar"); const i = h("i"); i.style.width = Math.round(100 * m.seen / m.total) + "%"; bar.appendChild(i); b.appendChild(bar);
-        b.appendChild(h("div", "go", "DIVE IN →"));
-        b.addEventListener("click", () => { S.mode = "topic"; S.topic = t[0]; startDive("topic", t[0]); });
+        const gr = h("div", "go", t[0] === "examsim" ? "CHOOSE A PART →" : "DIVE IN →"); b.appendChild(gr);
+        if (t[0] !== "examsim") { const sl = h("span", "studylink", "STUDY FIRST ▸"); sl.addEventListener("click", ev => { ev.stopPropagation(); Sfx.click(); Study.pageTopic(t[0]); }); b.appendChild(sl); }
+        b.addEventListener("click", () => { if (t[0] === "examsim") { Sfx.click(); return Study.pageParts(); } S.mode = "topic"; S.topic = t[0]; startDive("topic", t[0]); });
         grid.appendChild(b);
       });
       box.appendChild(grid);
@@ -617,6 +632,8 @@
       const add = (label, sub, fn, cur) => { const b = h("button", "tile px sm" + (cur ? " cur" : "")); b.appendChild(document.createTextNode(label)); if (sub) b.appendChild(h("small", "", sub)); b.addEventListener("click", () => { Sfx.click(); fn(); }); grid.appendChild(b); };
       add("ENDLESS DIVE", "every question", () => startDive("endless"), S.mode === "endless");
       add("TOPIC DIVE", "pick a topic", () => pageTopics(), S.mode === "topic");
+      add("EXAM PARTS", "study + test a part", () => Study.pageParts());
+      add("MY MISTAKES", Study.mistakes().length + " to fix", () => Study.pageMistakes());
       add("EXAM DIVE", EXAM_N + " questions", () => startDive("exam"), S.mode === "exam");
       add("WEAK AREAS", "what you miss", () => startDive("weak"), S.mode === "weak");
       add("UNATTEMPTED", "never seen", () => startDive("fresh"), S.mode === "fresh");
@@ -689,6 +706,8 @@
     $("btnBegin").addEventListener("click", () => startDive(S.mode, S.topic));
     $("openLog").addEventListener("click", () => { Sfx.unlock(); pageLog(); });
     $("openTopics").addEventListener("click", () => { Sfx.unlock(); pageTopics(); });
+    $("openStudy").addEventListener("click", () => { Sfx.unlock(); Study.pageParts(); });
+    Study.init({ Q, $, showPage, startDive, TOPIC_NAME, Store, byId: id => BYID[id], openTopics: pageTopics });
     $("openMode").addEventListener("click", () => { Sfx.unlock(); openMenu(); });
     $("menuBtn").addEventListener("click", openMenu);
     $("btnSound").addEventListener("click", () => { Sfx.unlock(); Store.set("sound", !Store.settings().sound); applySettings(); Sfx.click(); });
